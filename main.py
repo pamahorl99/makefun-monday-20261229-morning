@@ -3,6 +3,9 @@
 
 Writes one funny Monday-morning excuse line (<=160 chars)
 to /output/entry.txt, per the make.fun kit gate.
+
+The joke: the dream commute felt so real that waking up
+tired from it is, emotionally, a full shift worked.
 """
 import os
 
@@ -14,8 +17,9 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
-    assert "\n" not in LINE
+    line = LINE.strip()
+    assert 1 <= len(line) <= 160, len(line)
+    assert "\n" not in line
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
@@ -23,7 +27,7 @@ def main() -> None:
         out_dir = "output"
         os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(line)
 
 
 if __name__ == "__main__":
